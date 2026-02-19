@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel - Geographica</title>
+</head>
+<body>
+
+<h2>Panel Administrativo</h2>
+
+<button onclick="window.location.href='ticket.html'">
+Crear Nuevo Boleto
+</button>
+
+<h3>Historial</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasajero</th>
+<th>Aerolínea</th>
+<th>Reserva</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody id="historyTable"></tbody>
+</table>
+
+<script>
+async function loadHistory(){
+    const res = await fetch('/tickets');
+    const data = await res.json();
+
+    const table = document.getElementById("historyTable");
+
+    data.forEach(t=>{
+        table.innerHTML += `
+        <tr>
+            <td>${t.id}</td>
+            <td>${t.passenger}</td>
+            <td>${t.airline}</td>
+            <td>${t.reservation}</td>
+            <td>${t.created_at}</td>
+        </tr>
+        `;
+    });
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

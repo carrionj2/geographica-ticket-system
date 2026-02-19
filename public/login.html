@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Geographica</title>
+</head>
+<body>
+    <h2>Ingreso al Sistema</h2>
+
+    <input id="user" placeholder="Usuario"><br><br>
+    <input id="pass" type="password" placeholder="Contraseña"><br><br>
+
+    <button onclick="login()">Ingresar</button>
+
+    <script>
+        async function login(){
+            const user = document.getElementById("user").value;
+            const pass = document.getElementById("pass").value;
+
+            const res = await fetch('/login',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({user, pass})
+            });
+
+            const data = await res.json();
+
+            if(data.success){
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Credenciales incorrectas");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Generar Boleto</title>
+</head>
+<body>
+
+<h2>Generar Boleto</h2>
+
+<label>Pasajero:</label>
+<input id="passenger"><br><br>
+
+<label>Aerolínea:</label>
+<select id="airlineSelect"></select><br><br>
+
+<img id="airlineLogo" height="50"><br><br>
+
+<label>Reserva:</label>
+<input id="reservation"><br><br>
+
+<button onclick="saveTicket()">Guardar</button>
+
+<button onclick="exportPDF()">Exportar PDF</button>
+
+<script src="js/airlines.js"></script>
+<script>
+loadAirlines();
+
+async function saveTicket(){
+    const passenger = document.getElementById("passenger").value;
+    const airline = document.getElementById("airlineSelect").value;
+    const reservation = document.getElementById("reservation").value;
+
+    await fetch('/save-ticket',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({passenger, airline, reservation, data:{}})
+    });
+
+    alert("Guardado correctamente");
+}
+
+async function exportPDF(){
+    const html = document.body.innerHTML;
+
+    const response = await fetch('/export-pdf',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({html})
+    });
+
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "boleto.pdf";
+    a.click();
+}
+</script>
+
+</body>
+</html>
